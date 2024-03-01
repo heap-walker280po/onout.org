@@ -1,0 +1,210 @@
+
+    <!DOCTYPE html>
+    <html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta property="og:type" content="article" />
+        <meta name="keywords" content="create your own token">
+        <meta name="description" content="How to create Your Own erc20 token">
+        <title>How to create Your Own erc20 token</title>
+       
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tachyons/css/tachyons.min.css">
+        <style>
+           
+    
+    
+    .toc{overflow-y:auto}.toc>.toc-list{overflow:hidden;position:relative}.toc>.toc-list li{list-style:none}.js-toc{overflow-y:hidden}.toc-list{margin:0;padding-left:10px}a.toc-link{color:currentColor;height:100%}.is-collapsible{max-height:1000px;overflow:hidden;transition:all 300ms ease-in-out}.is-collapsed{max-height:0}.is-position-fixed{position:fixed !important;top:0}.toc-link::before{background-color:#eee;content:" ";display:inline-block;height:inherit;left:0;margin-top:-1px;position:absolute;width:2px}.is-active-link::before{background-color:#54bc4b}/*# sourceMappingURL=tocbot.css.map */
+
+           
+    /* Custom styles for layout */
+    body{
+        font-size: 1.1rem;
+        color: #000;
+    }
+    .layout {
+        display: flex;
+        justify-content: center;            
+    }
+    .toc-content {            
+        position: relative;
+    }
+    .sticky{
+        position: sticky;
+        top: 1rem;
+    }
+    .toc-list{            
+        list-style: none;
+        margin: 0;                                                                        
+        overflow: hidden;
+        position: relative;
+    }
+
+    .toc-list{
+        line-height: 1.4;
+    }
+
+    .toc-list .toc-list{
+        position: static;
+    }
+
+    .toc>.toc-list{                    
+        position: static;
+    }
+
+    .toc>.toc-list li{
+        list-style: none;                    
+    }
+
+    .sticky-panel{
+        position: sticky;
+        bottom: 0;
+        background-color: #fff;
+        margin-left: -1rem;
+        margin-right: -1rem;
+    }
+
+    .is-active-link::before {
+        background-color: #00449e;
+    }
+
+    .content {
+        /*max-width: 100%; /* Adjust based on your content's optimal reading width */
+        flex: 0 0 75%;
+        max-width: 75%;
+    }
+
+    aside{
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+
+    .content{
+        flex: 1;
+    }
+
+    aside + .content{
+        padding-left: 2rem;
+    }
+
+    @media screen and (max-width: 50em){
+        .sticky-panel .layout{
+            display: block;
+        }
+    }
+
+    @media screen and (max-width: 30em) {
+        aside{
+            display: none;
+        }
+        .content {                
+            width: 100%;
+            margin-left: 0;
+        }
+        .layout{
+            padding-left: 0;
+            padding-right: 0;
+        }
+        .content {        
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+        aside + .content{
+            padding-left: 0;
+        }
+    }
+     
+    
+        </style>
+    </head>
+    <body class="w-100 sans-serif pa3 pb0">
+        <header class="tc pv2 pv4-l">
+            <h1 class="f2 lh-title mt0 mb4">How to create Your Own erc20 token</h1>
+            <time class="f6 ttu tracked db mb4" datetime="2024-03-01T12:28:55.555915">2024-03-01T12:28:55.555915</time>
+            <address class="f6">
+                <a href="https://onout.org/" class="link dim black b">Aleks Noxon</a>
+                Blochcain developer and onout.org founder
+            </address>
+        </header>
+
+        <div class="layout mw8 center pa0">
+            <aside class="aside">
+                <div class="sticky">                          
+                    <nav class="toc-content mb3">
+                        <!-- tocbot will inject TOC here -->                
+                    </nav>
+                    <!-- <a href="#"><img src="https://placehold.co/200x200" alt=""></a> -->
+                </div>      
+            </aside>
+                                    
+            <!-- Main Content -->
+            <div class="content">
+                <article class="mb4">
+                    <h1>Innovate with Your Own ERC20 Token: A Comprehensive Guide</h1>
+<p>The creation of an ERC20 token represents a remarkable fusion of technology, creativity, and strategic foresight. This comprehensive guide aims to light the path from the technical bedrock up to the philosophical heights, encouraging creators to ponder the broader implications of their digital tokens. By harnessing innovative marketing techniques and navigating the complex legal framework, you can launch a token that transcends mere utility to make a meaningful contribution to the blockchain ecosystem. Envision a token that not only fulfills a practical role but also champions the principles of decentralization, cultivates community involvement, and encourages sustainable progress. Such a token stands as a beacon of technological ingenuity and a force for societal evolution, challenging established norms and leading the charge towards a more inclusive and efficient digital economy.</p>
+<h2>Philosophical Underpinnings</h2>
+<p>Begin your journey by contemplating the deeper significance of your token. What values does it uphold? How does it enrich the blockchain community or the world at large? A token with a compelling narrative and purpose can resonate more deeply with users and stakeholders, driving engagement and support.</p>
+<h2>Technical Journey</h2>
+<p>While this guide won't delve into the specifics of Solidity code or smart contract development, it's crucial to understand the steps involved in bringing your ERC20 token to life:</p>
+<h3>Step 1: Conceptualize Your Token</h3>
+<p>Define the mission, utility, and unique selling points of your token. A well-articulated vision can significantly influence the success of your project.</p>
+<h3>Step 2: Learn the Basics of Smart Contracts</h3>
+<p>Familiarize yourself with smart contracts and the Solidity programming language, as they form the backbone of your ERC20 token. Resources and tutorials are widely available to help you start.</p>
+<h3>Step 3: Leverage Existing Tools and Libraries</h3>
+<p>Utilize established frameworks like OpenZeppelin for implementing secure and standard-compliant smart contracts without starting from scratch.</p>
+<h3>Step 4: Testing is Key</h3>
+<p>Before launching, rigorously test your token on Ethereum test networks (Rinkeby, Ropsten, etc.) to identify and rectify any issues.</p>
+<h3>Step 5: Deploy with Care</h3>
+<p>Deploy your token to the Ethereum mainnet using tools like Remix, Truffle, or Hardhat, keeping in mind the gas fees and the importance of a smooth launch.</p>
+<h3>Step 6: Promote Transparency</h3>
+<p>Verify and publish your smart contract on platforms like Etherscan to foster trust and transparency within the community.</p>
+<h2>Beyond the Code: Marketing and Legal Strategy</h2>
+<p>A successful token launch requires more than just technical prowess. Develop a compelling marketing strategy that communicates your token's value and vision. Simultaneously, navigate the legal landscape to ensure your token complies with relevant regulations, safeguarding your project and its supporters.</p>
+<h2>Embrace the Future</h2>
+<p>Your ERC20 token has the potential to be more than a digital asset; it can be a catalyst for change in the digital economy. By marrying technology with strategic insight and a deep understanding of the blockchain's transformative power, you can create a token that not only succeeds in the market but also fosters a more decentralized, inclusive, and sustainable world.</p>
+<p>For further exploration and resources on blockchain technology and cryptocurrency creation, visit:</p>
+<ul>
+<li class = "mb1"><a href="https://onout.org/create/blockchain">OnOut's Blockchain Creation Guide</a></li>
+<li class = "mb1"><a href="https://onout.org/create/cryptocurrency">OnOut's Cryptocurrency Creation Guide</a></li>
+</ul>
+<p>Embark on this exciting journey with a clear vision and a commitment to innovation, and watch as your ERC20 token becomes a pivotal part of the evolving digital landscape.</p>
+                </article>
+                <!-- Additional articles or content here -->
+            </div>
+        
+        </div>
+
+        <div style='
+        display: block;
+        ' class="sticky-panel shadow-2 pa2">
+            <div class="layout mw8 center pa0">
+                <div class="w-100 w-100-ns w-100-m flex items-center">
+                    <div class="f6 f5-m f4-l lh-copy mb2 mb0-l">onout.org no-code tools to create crypto things</div>
+                </div>
+                <div class="w-100 w-100-ns w-100-m w-25-l">
+                    <a class="f6 link dim br2 ph3 pv2 dib white bg-dark-blue" href="#0">Open catalog</a>
+                    <a class="f6 link dim br2 ph3 pv2 dib black" onclick="closePanel()" href="#0">No Thanks</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Include tocbot script -->
+        <script src="https://cdn.jsdelivr.net/npm/tocbot/dist/tocbot.min.js"></script>
+        <script>
+          
+    // Initialize tocbot
+    tocbot.init({
+        tocSelector: '.toc-content',
+        contentSelector: '.content',
+        headingSelector: 'h1, h2, h3',                    
+        collapseDepth: 1,
+        hasInnerContainers: true
+    });
+    function closePanel() {              
+        var button = event.target;              
+        var parent = button.closest('.sticky-panel');
+        parent.style.display = 'none';
+    }
+        </script>
+    </body>
+    </html>
